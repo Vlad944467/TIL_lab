@@ -1,9 +1,18 @@
 #include <stdio.h>
 #include <string.h>
+
 #define p printf
 
-//This is a learning project.
+#define RED   "\033[31m"
+#define GREEN   "\033[32m"
+#define YELLOW  "\033[33m"
+#define BLUE   "\033[34m"
+#define MAGENTA "\033[35m"
+#define CYAN   "\033[36m"
+#define WHITE   "\033[37m"
+#define RESET   "\033[0m"
 
+//This is a learning project.
 /*
 This is the TIL lab code, and I wrote it in one day. 
 There are notes and their saving here, but you can also write code here. 
@@ -13,17 +22,18 @@ There's also a terminal here.
 If you type something in the selection menu that appears right after launching, you'll see the message TERM>. 
 This is a command line, and it doesn't do much yet.
 */
-
 int main (void)
 {
     int ch;
     //This is the TIL lab logo.
     //At first, I called this program “stix,” but it doesn’t make any sense either,
     //just like TIL. But then I made the name simpler so that I could make the logo simpler as well.
+    printf(RED);
     p(" ______     ____      __\n");
     p("/__  __/   /_  _/    / /\n");
     p("  / /       / /     / /___ \n");
     p(" /_/      /___/    /_____/\n");
+    printf(RESET);
     printf("\n\n");
     
     printf("T I L lab\n");
@@ -45,20 +55,36 @@ int main (void)
             printf("--------------\n");
             char cmd1[50];
             char *prompt = "TERM> ";
+        
             while (1)
             {
                 fgets(cmd1, sizeof(cmd1), stdin);
                 cmd1[strcspn(cmd1, "\n")] = 0;
+                printf(CYAN);    
                 printf("%s", prompt);
+                printf(RESET);
                 
                 if (strcmp(cmd1, "help") == 0)
                 {
-                    printf("\n\nhelp\n");printf("echo\n");
+                    printf("\n\nhelp\n"); printf("echo\n");
                     printf("cls\ncalc\n\n");                    
                 }
                 else if(strncmp(cmd1,"echo ", 5)==0)
                 {
                     printf("%s\n", cmd1 + 5);
+                }
+                else if (strcmp(cmd1, "timer") == 0) {
+                    int t;
+                    printf("Seconds: ");
+                    scanf("%d", &t);
+    
+                    for (int i = t; i > 0; i--) {
+                       printf("%d\n", i);
+                        
+                       for (int j = 0; j < 100000000; j++);
+                    }
+    
+                    printf("Time is up!\n");
                 }
                 else if(strcmp(cmd1,"cls")==0)
                 {
@@ -71,10 +97,12 @@ int main (void)
                     printf("Введите текст: ");
                     fgets(lcmp, sizeof(lcmp), stdin);
                     lcmp[strcspn(lcmp, "\n")] = 0;
-    
-                    for (int i = 0; i < 10; i++) 
+                    
+                    int i = 0;
+                    for (; i < 10 ;) 
                     {
-                    printf("%d: %s\n", i + 1, lcmp);
+                        printf("%d: %s\n", i + 1, lcmp);
+                        i++;
                     }
                 }
                 /*
@@ -87,27 +115,43 @@ int main (void)
                  */
                 else if (strcmp(cmd1,"calc")==0)
                 {
-                    printf("\n\nadd - плюсовать\nsub - минусовать\n\n");
-                    char subcmd[50];                    
+                    printf("\n\nadd - плюсовать\nsub - минусовать\n");
+                    printf("mul - умножение\nexit - выйти\n\n");
+                    char subcmd[500];                    
                     
                     while (1)
-                    {                    
-                        printf("CALC> ");                       
+                    {
+                        char *prompt2 = "CALC> ";
+                        printf(GREEN);                        
+                        printf("%s", prompt2);
+                        printf(RESET);                        
                         fgets(subcmd, sizeof(subcmd), stdin);
                         subcmd[strcspn(subcmd, "\n")] = 0;
                     
-                        if (strncmp(subcmd,"add ",4)==0)
+                        if (strncmp(subcmd,"add ",4) == 0)
                         {
                             int a, b;
                             sscanf(subcmd + 4,"%d %d", &a, &b);
                             printf("%d\n", a + b);
                             break;
                         }
-                        else if(strncmp(subcmd,"sub ",4)==0)
+                        else if(strcmp(subcmd, "exit") == 0)
+                        {
+                            printf("exiting calc\n");
+                            break;
+                        }
+                        else if(strncmp(subcmd,"sub ",4) == 0)
                         {
                             int a, b;
                             sscanf(subcmd + 4,"%d %d", &a, &b);
                             printf("%d\n", a - b);
+                            break;
+                        }
+                        else if(strncmp(subcmd,"mul ",4) == 0)
+                        {
+                            int a, b;
+                            sscanf(subcmd + 4, "%d %d", &a, &b);
+                            printf("%d\n", a * b);
                             break;
                         }
                     }    
@@ -119,7 +163,7 @@ int main (void)
             }
         default:
             break;
-    }    
+    }   //This is a text editor with file saving 
         printf("\n-----------------\n");    
         printf("TIL text editor\n");
         printf("-----------------\n\n");
